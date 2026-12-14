@@ -2,7 +2,7 @@
 
 **Eureka Cooper · 13–14 December 2026**
 
-Four research notes address questions in existing OEIS entries. Each includes Lean 4 proofs. The section on A401663 describes which geometric steps are proved in the written paper.
+Four research notes address questions in existing OEIS entries. Lean 4 proofs now cover the main theorems in all four notes. A [formal supplement](PlanarProof.md) completes the geometric reduction for A401663. The four original PDFs remain unchanged.
 
 ## A390875
 
@@ -10,7 +10,7 @@ Four research notes address questions in existing OEIS entries. Each includes Le
 
 Reed Silverstein reported the exclusion of even moduli as an empirical observation in [revision 52](https://github.com/oeis/oeisdata/blob/1b18b5f06cfffbf385b0256daadbd6b6e455673e/seq/A390/A390875.seq#L1-L5). For every positive even modulus $k$, every routing rule and every initial active vertex, the process from $(1,1,1)$ halts in fewer than $9(k/2)^3$ transfers. The proof tracks parity, reverses a prescribed sequence of additions, and shows that a return to the all-ones vector requires an earlier zero.
 
-The main declarations are `OpenMath.Triangle.halts_even` and `OpenMath.Triangle.no_even_member`. The result gives a necessary condition for membership. It leaves the classification of odd moduli open.
+The main declarations are `OpenMath.Triangle.halts_even` and `OpenMath.Triangle.no_even_member`. The result gives a necessary condition for membership. It leaves the classification of odd moduli open. [ExtraChecks](ExtraChecks.lean) verifies the receiver table, modulus-two behavior and the worked modulus-four example, including the first hit at step 10.
 
 ## A396967
 
@@ -18,7 +18,7 @@ The main declarations are `OpenMath.Triangle.halts_even` and `OpenMath.Triangle.
 
 Michael De Vlieger [asked](https://oeis.org/history?seq=A396967) whether every term has exactly two distinct prime factors. The answer is yes. The residue condition alone forces at most two distinct prime factors. The restriction to [A024619](https://oeis.org/A024619) supplies the lower bound. The converse fails already at 10.
 
-The main declarations are `A396967.at_most_two` and `A396967.of_radicals`. The latter uses the product of distinct prime factors and the original exclusion of prime powers.
+The main declarations are `A396967.at_most_two` and `A396967.of_radicals`. The latter uses the product of distinct prime factors and the original exclusion of prime powers. [ExtraChecks](ExtraChecks.lean) verifies the test at 6 and explicit failures at 10, 30 and 60, including the counterexample to the converse.
 
 ## A381700
 
@@ -30,11 +30,11 @@ Charles R Greathouse IV asked in [revision 40](https://oeis.org/history/view?seq
 
 ## A401663
 
-**[Counting the regions of unit circles at integer angles](A401663.pdf)** · [Main counting results](Angles.lean) · [Typst source](A401663.typ) · [OEIS entry](https://oeis.org/A401663)
+**[Counting the regions of unit circles at integer angles](A401663.pdf)** · [Planar theorems](PlanarCounts.lean) · [Geometric supplement](PlanarProof.md) · [Typst source](A401663.typ) · [OEIS entry](https://oeis.org/A401663)
 
 Scott R. Shannon described patterns in [revision 24](https://oeis.org/history/view?seq=A401663&v=24). For the unit circles centered at $(\cos i,\sin i)$ for $0\le i<n$, each bounded face has two, three or four sides. The paper gives an exact formula for each count. The digon count is odd, rises by zero or two, and has arbitrarily long runs of either behavior. It equals 333 from row 333 through row 688 inclusive, then becomes 335. The apparent rule involving 44 therefore fails.
 
-[Polar](Polar.lean) treats disk membership and lifted angle coordinates. [Cells](Cells.lean) treats the connected angular cells and their boundary intervals. [Faces](Faces.lean) links the incidence tests to a finite table. [SideCount](SideCount.lean) proves counting identities. [Angles](Angles.lean) identifies maximal blocks and transitions for integer directions. [A401663](A401663.lean) proves the arithmetic results for the rotation, including the long-run theorem. The geometric identification of the cells with planar graph faces and the joining or collapse of their boundary pieces are written proofs in Section 2. Section 5 states the scope of formalization.
+[Polar](Polar.lean) treats disk membership and lifted angle coordinates. [Cells](Cells.lean) treats the connected angular cells and their boundary intervals. [Faces](Faces.lean) links the incidence tests to a finite table. [SideCount](SideCount.lean) proves counting identities. [Angles](Angles.lean) identifies maximal blocks and transitions for integer directions. [A401663](A401663.lean) proves the arithmetic results for the rotation, including the long-run theorem. Section 5 of the PDF describes the first formalization. The new proof uses inversion to pass directly from actual bounded components to the angular count. [Plane](Plane.lean) defines faces and proves the sign classification. [Edge](Edge.lean) proves that each side is a full edge between intersection vertices. [PlanarCounts](PlanarCounts.lean) proves the formulas, step sizes and counterexample for these planar faces. [Borders](Borders.lean) handles the faces next to the exterior.
 
 ## Reproduce the verification
 
@@ -46,7 +46,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-The toolchain and mathlib are both at v4.24.0. [Audit.lean](Audit.lean) prints the axiom dependencies of the principal results. The expected list is `propext`, `Classical.choice` and `Quot.sound`. None of the four projects uses `sorry`, added axioms or `native_decide`.
+The toolchain and mathlib are both at v4.24.0. [Audit.lean](Audit.lean) prints the axiom dependencies of the principal results. The only expected axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the four projects uses `sorry`, added axioms or `native_decide`.
 
 For an independent finite check, run `python3 check_two.py` with Python 3.8 or later. The script uses the standard library. It checks the routing tables, all 24 choices of rule and initial vertex for moduli 2 through 512, and a cycle for 107821. It also reconstructs all 19 listed terms of A396967 through 70643 by closing residues under multiplication by allowed primes. These finite checks are separate from the Lean proofs.
 
@@ -56,4 +56,4 @@ To rebuild the PDFs, install [Typst](https://typst.app/) and the Libertinus Seri
 
 ## Scope and disclosure
 
-OpenAI Codex contributed to the mathematical derivations, proof review, Lean formalizations, computational checks and writing. The notes identify the original proposers. Lean checks the mathematical statements encoded in the source files. Matching these statements to the OEIS definitions and assessing priority remain matters for human review. No claim of priority or OEIS endorsement is made.
+OpenAI Codex developed the mathematical arguments, Lean proofs and computational checks and drafted the notes. The new formal supplement and additional checks were generated by OpenAI Codex. The notes identify the original proposers. Lean checks the mathematical statements encoded in the source files. Matching these statements to the OEIS definitions and assessing priority remain matters for human review. No claim of priority or OEIS endorsement is made.

@@ -8,8 +8,8 @@ import Mathlib.Tactic.Positivity
 # OEIS A401663: transitions of the angular sweep
 
 This file starts with the events i + kπ (0 ≤ i < n, k integral).
-It verifies the number-theoretic part of the paper. The geometric reduction
-from planar faces to angular transitions is a separate written argument.
+It verifies the number-theoretic part of the paper. The reduction from planar faces
+to the arithmetic formulas is completed in PlanarCounts.lean.
 -/
 
 namespace A401663

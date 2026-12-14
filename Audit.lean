@@ -2,6 +2,8 @@ import A390875
 import A396967
 import A381700
 import Faces
+import Borders
+import ExtraChecks
 
 #print axioms OpenMath.Triangle.parity_table
 #print axioms OpenMath.Triangle.halts_even
@@ -45,7 +47,7 @@ open A401663
 #print axioms table_eq
 #print axioms SideCount.counts
 #print axioms SideCount.small
-#print axioms maximal_iff
+#print axioms A401663.maximal_iff
 #print axioms count_eq
 #print axioms Frame.exists_frame
 #print axioms Frame.next_event
@@ -56,3 +58,62 @@ open A401663
 #print axioms digon_odd
 #print axioms digon_plateau
 #print axioms digon_runs
+
+/-! The plane definitions, the geometric reduction, and the final theorems. -/
+#print Plane.IsFace
+#print Plane.regular
+#print Plane.pieces
+#print Plane.sideNumber
+#print Plane.count
+#check Plane.piece_iff_edge
+#check Plane.count_eq_T
+#check Plane.equations
+#check Plane.formula
+#check Plane.increments
+#check Plane.plateau_counterexample
+#check Plane.runs
+#print axioms block_unique
+#print axioms block_of_polar
+#print axioms block_realized
+#print axioms neighbor_count
+#print axioms Plane.face_iff
+#print axioms Plane.total_faces
+#print axioms Plane.feasible_iff
+#print axioms Plane.regular_eq
+#print axioms Plane.arc_eq_cut
+#print axioms Plane.cut_connected
+#print axioms Plane.arc_iff_flip
+#print axioms Plane.piece_iff_edge
+#print axioms Plane.sides_block
+#print axioms Plane.count_eq_T
+#print axioms Plane.classification
+#print axioms Plane.touches_origin
+#print axioms Plane.borders_iff
+#print axioms Plane.border_triangle
+#print axioms Plane.equations
+#print axioms Plane.formula
+#print axioms Plane.odd
+#print axioms Plane.increments
+#print axioms Plane.plateau_counterexample
+#print axioms Plane.runs
+#print axioms OpenMath.Triangle.receiver_table
+#print axioms OpenMath.Triangle.receiver_parity
+#print axioms OpenMath.Triangle.modulus2
+#print axioms OpenMath.Triangle.example4_table
+#print axioms OpenMath.Triangle.example4
+#print axioms A396967.residue_iff_large
+#print axioms A396967.example6
+#print axioms A396967.counterexample10
+#print axioms A396967.example30
+#print axioms A396967.example60
+
+/-! Display the statements against which the first two papers were checked. -/
+#check OpenMath.Triangle.halts_even
+#check OpenMath.Triangle.no_even_member
+#check A396967.at_most_two
+#check A396967.of_radicals
+#check A396967.counterexample10
+#check Plane.classification
+#check Plane.total_faces
+#check Plane.touches_origin
+#check Plane.border_triangle
