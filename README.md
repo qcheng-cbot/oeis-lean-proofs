@@ -1,8 +1,8 @@
-# Two proofs about integer sequences
+# Proofs about integer sequences
 
-**Eureka Cooper · 13 December 2026**
+**Eureka Cooper · 13–14 December 2026**
 
-Each note addresses one question in an existing OEIS entry. Both give a proof for all admissible inputs and include a Lean 4 formalization.
+Four research notes address questions in existing OEIS entries. Each includes Lean 4 proofs. The section on A401663 describes which geometric steps are proved in the written paper.
 
 ## A390875
 
@@ -20,6 +20,22 @@ Michael De Vlieger [asked](https://oeis.org/history?seq=A396967) whether every t
 
 The main declarations are `A396967.at_most_two` and `A396967.of_radicals`. The latter uses the product of distinct prime factors and the original exclusion of prime powers.
 
+## A381700
+
+**[A uniform bound for digit-covering multipliers](A381700.pdf)** · [Lean proof](A381700.lean) · [Typst source](A381700.typ) · [OEIS entry](https://oeis.org/A381700)
+
+Charles R Greathouse IV asked in [revision 40](https://oeis.org/history/view?seq=A381700&v=40) whether the least admissible multiplier [A381946](https://oeis.org/A381946) is bounded. For every positive integer $n$ there is a multiplier $k$ between 1 and 10,234,567,890 with a digit greater than one for which $kn$ contains all ten digits. The proof prescribes the leading digits of the product. A second theorem allows a prescribed leading block in any base and a congruence condition on the multiplier.
+
+`A381700.bounded` proves the bound for the minimum. `example_270` and `example_1112` verify two exact values by kernel reduction. In particular, the example at 42,941,736,805 in [revision 47](https://oeis.org/history/view?seq=A381700&v=47) has least multiplier 270 under the published definition. The optimal universal bound remains undetermined.
+
+## A401663
+
+**[Counting the regions of unit circles at integer angles](A401663.pdf)** · [Main counting results](Angles.lean) · [Typst source](A401663.typ) · [OEIS entry](https://oeis.org/A401663)
+
+Scott R. Shannon described patterns in [revision 24](https://oeis.org/history/view?seq=A401663&v=24). For the unit circles centered at $(\cos i,\sin i)$ for $0\le i<n$, each bounded face has two, three or four sides. The paper gives an exact formula for each count. The digon count is odd, rises by zero or two, and has arbitrarily long runs of either behavior. It equals 333 from row 333 through row 688 inclusive, then becomes 335. The apparent rule involving 44 therefore fails.
+
+[Polar](Polar.lean) treats disk membership and lifted angle coordinates. [Cells](Cells.lean) treats the connected angular cells and their boundary intervals. [Faces](Faces.lean) links the incidence tests to a finite table. [SideCount](SideCount.lean) proves counting identities. [Angles](Angles.lean) identifies maximal blocks and transitions for integer directions. [A401663](A401663.lean) proves the arithmetic results for the rotation, including the long-run theorem. The geometric identification of the cells with planar graph faces and the joining or collapse of their boundary pieces are written proofs in Section 2. Section 5 states the scope of formalization.
+
 ## Reproduce the verification
 
 Install [elan](https://github.com/leanprover/elan). Run the following from the project root. The first run needs network access for Lean and the pinned mathlib dependencies.
@@ -30,11 +46,13 @@ lake build
 lake env lean Audit.lean
 ```
 
-The toolchain and mathlib are both at v4.24.0. [Audit.lean](Audit.lean) prints the axiom dependencies of the principal results. The expected list is `propext`, `Classical.choice` and `Quot.sound`. Neither proof uses `sorry`, added axioms or `native_decide`.
+The toolchain and mathlib are both at v4.24.0. [Audit.lean](Audit.lean) prints the axiom dependencies of the principal results. The expected list is `propext`, `Classical.choice` and `Quot.sound`. None of the four projects uses `sorry`, added axioms or `native_decide`.
 
 For an independent finite check, run `python3 check_two.py` with Python 3.8 or later. The script uses the standard library. It checks the routing tables, all 24 choices of rule and initial vertex for moduli 2 through 512, and a cycle for 107821. It also reconstructs all 19 listed terms of A396967 through 70643 by closing residues under multiplication by allowed primes. These finite checks are separate from the Lean proofs.
 
-To rebuild the PDFs, install [Typst](https://typst.app/) and the Libertinus Serif and Noto Sans fonts. Run `typst compile A390875.typ` and `typst compile A396967.typ`.
+The optional data files [b381700.txt](https://oeis.org/A381700/b381700.txt) and [b401663.txt](https://oeis.org/A401663/b401663.txt) can be passed to the respective scripts `python3 check_A381700.py` and `python3 check_A401663.py` as the first argument. They compare 3,500 decimal values and 594 planar counts. The latter check traces directed arcs using tangent order, independently of the angular formula. Use standard Python 3 without optimization.
+
+To rebuild the PDFs, install [Typst](https://typst.app/) and the Libertinus Serif and Noto Sans fonts. Run `python3 figures.py` to regenerate the A401663 diagrams. Then run `typst compile` on any of the four A-numbered `.typ` files.
 
 ## Scope and disclosure
 

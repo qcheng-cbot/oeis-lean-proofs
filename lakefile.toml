@@ -1,6 +1,6 @@
 name = "openMath"
 version = "1.0.0"
-defaultTargets = ["A390875", "A396967"]
+defaultTargets = ["A390875", "A396967", "AdditionalProofs"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,7 @@ name = "A390875"
 
 [[lean_lib]]
 name = "A396967"
+
+[[lean_lib]]
+name = "AdditionalProofs"
+roots = ["A381700", "A401663", "Angles", "SideCount", "Polar", "Cells", "Faces"]
