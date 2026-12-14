@@ -2,7 +2,7 @@
 
 *Formal supplement to [Counting the regions of unit circles at integer angles](A401663.pdf), 14 December 2026.*
 
-The original GitHub PDF describes the scope of its original Lean development. This supplement supplies an independent proof of the geometric reduction by inversion. Its endpoint is [`Plane.count_eq_T`](PlanarCounts.lean), an equality between a count defined using the topology of the plane and the finite table used in the arithmetic argument. The archived PDF and the previously checked results are unchanged.
+Section 5.1 of the paper describes the original six-module Lean proof. This supplement gives an independent proof of the geometric reduction by inversion. Its endpoint is [`Plane.count_eq_T`](PlanarCounts.lean), an equality between a count defined using the topology of the plane and the finite table used in the arithmetic argument.
 
 ## What Lean counts
 

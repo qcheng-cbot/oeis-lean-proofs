@@ -1,5 +1,5 @@
 #import "style14.typ": *
-#show: body => paper("The region counts in OEIS A401663",body)
+#show: body => paper("The region counts in OEIS A401663",body,full-title:"Counting the regions of unit circles at integer angles")
 #show: body => {set par(leading:.58em,spacing:.84em); body}
 #let source="https://oeis.org/A401663"
 #let history="https://oeis.org/history?seq=A401663"
@@ -119,7 +119,9 @@ where $g_i^-$ and $g_j^+$ are the nearest positive gaps before $i$ and after $j$
 
 The proof is divided across six modules. #raw("Polar") treats disk membership and the change of variables in lifted angles. #raw("Cells") checks convexity, connectedness and the boundary intervals below $t-s=pi$. #raw("Faces") proves the connectedness of the corresponding planar images and the side tests above. #raw("SideCount") supplies the finite counting identities, including $n=2,3,4$. #raw("Angles") connects the maximal blocks to the next angular event. #raw("A401663") proves the arithmetic claims in Sections 3 and 4.
 
-The full identification with the planar graph uses the written proof of Section 2. In particular, it proves that the projected cells exhaust the bounded complementary components without duplication, that sides give graph edges, and that the singleton tip joins two pieces while the diagonal collapses to the origin. These last geometric identifications are outside the Lean statements.
+The original development used the written proof in Section 2 to identify the cells with the planar regions. Section 2 proves that the projected cells exhaust the bounded complementary components without duplication, that sides give graph edges, and that the singleton tip joins two pieces while the diagonal collapses to the origin. The six modules above do not formalize these geometric identifications.
+
+*Supplement, 14 December 2026.* An independent #ref("https://github.com/qcheng-cbot/oeis-lean-proofs/blob/fb121058f33bd76b71b2147fe2bcd7345f31661c/PlanarProof.md")[Lean proof by inversion] identifies the bounded planar components and their sides. The theorem #raw("Plane.count_eq_T") in #raw("PlanarCounts.lean") equates the resulting counts with the table. #raw("Borders.lean") proves the claim about faces sharing an edge with the exterior.
 
 == 5.2. An independent check
 The other intersection of circles with centers $u,v$ is $u+v$. We ordered the incident arcs at every vertex by tangent direction and followed the face on the left of each oriented arc, removing the one unbounded face. The program #raw("check_A401663.py") certifies the angle comparisons using rational bounds for $pi$. It reproduced all 594 published entries and independently confirmed the rows at 332, 333, 688 and 689.
@@ -129,4 +131,4 @@ The other intersection of circles with centers $u,v$ is $u+v$. We ordered the in
 
 #small[For the classical three-gap calculation behind Section 3.1 see T. van Ravenstein, #ref("https://doi.org/10.1017/S1446788700031062")[_The Three Gap Theorem (Steinhaus Conjecture)_], J. Austral. Math. Soc. Ser. A 45 (1988), 360–370, Theorem 2.2. Here we give the calculation directly to track event parity.]
 
-#block(above:7pt)[#small[OpenAI Codex assisted with derivation, checking and writing. See the #ref("https://github.com/qcheng-cbot/oeis-lean-proofs")[source code and verification instructions].]]
+#block(above:7pt)[#small[*Contributions.* OpenAI Codex developed the mathematical arguments, wrote the manuscript, and generated the Lean proofs and computational checks. Cheng Qian reviewed and verified the original results and takes responsibility for this submission. #ref("https://github.com/qcheng-cbot/oeis-lean-proofs")[Source code and verification instructions].]]

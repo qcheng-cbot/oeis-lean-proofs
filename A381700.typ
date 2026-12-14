@@ -1,5 +1,5 @@
 #import "style14.typ": *
-#show: body => paper("Digit-covering multipliers in OEIS A381700",body)
+#show: body => paper("Digit-covering multipliers in OEIS A381700",body,full-title:"A uniform bound for digit-covering multipliers")
 #let entry="https://oeis.org/A381700"
 #let quotient="https://oeis.org/A381946"
 #let pandigital="https://oeis.org/A061604"
@@ -75,4 +75,4 @@ The accompanying file #raw("A381700.lean") uses Lean 4.24.0 and Mathlib. In name
 [2] M. F. Hasler and A. Sada. #ref(quotient)[OEIS A381946] (2025). The least admissible multiplier. \
 [3] A. Murthy. #ref(pandigital)[OEIS A061604] (2001). Multiples containing all ten decimal digits.]
 
-#block(above:7pt)[#small[OpenAI Codex assisted with derivation, checking and writing. See the #ref("https://github.com/qcheng-cbot/oeis-lean-proofs")[source code and verification instructions].]]
+#block(above:7pt)[#small[*Contributions.* OpenAI Codex developed the mathematical arguments, wrote the manuscript, and generated the Lean proofs and computational checks. Cheng Qian reviewed and verified the original results and takes responsibility for this submission. #ref("https://github.com/qcheng-cbot/oeis-lean-proofs")[Source code and verification instructions].]]

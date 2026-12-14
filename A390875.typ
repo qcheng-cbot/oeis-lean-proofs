@@ -81,8 +81,10 @@ Up to this first zero the unrestricted process agrees with the original process.
 
 = 5. Formal verification
 
-The file #ref("https://github.com/qcheng-cbot/oeis-lean-proofs#a390875")[#raw("A390875.lean")] uses the namespace #raw("OpenMath.Triangle"). The function #raw("run") gives the unrestricted dynamics and #raw("hit") tests whether the newly active entry is zero. The proof of #raw("parity_table") checks all eight rules and all three starting vertices by reduction in Lean. The theorem #raw("halts_even") proves existence, minimality and the bound on $T$. Its corollary #raw("no_even_member") excludes every even modulus. To verify the proof, run #box(raw("lake build A390875")) in the project root.
+The file #ref("https://github.com/qcheng-cbot/oeis-lean-proofs/blob/fb121058f33bd76b71b2147fe2bcd7345f31661c/A390875.lean")[#raw("A390875.lean")] uses the namespace #raw("OpenMath.Triangle"). The function #raw("run") gives the unrestricted dynamics and #raw("hit") tests whether the newly active entry is zero. The proof of #raw("parity_table") checks all eight rules and all three starting vertices by reduction in Lean. The theorem #raw("halts_even") proves existence, minimality and the bound on $T$. Its corollary #raw("no_even_member") excludes every even modulus. To verify the proof, run #box(raw("lake build A390875")) in the project root.
 
 = Reference
 #block[#set par(hanging-indent:16pt,justify:false)
 [1] R. Silverstein. #ref(source)[Sequence A390875]. _The On-Line Encyclopedia of Integer Sequences_, OEIS Foundation Inc., 2026. See the comments in #ref(revision)[revision 52, July 14, 2026].]
+
+#block(above:7pt)[#small[*Contributions.* OpenAI Codex developed the mathematical arguments, wrote the manuscript, and generated the Lean proofs and computational checks. Cheng Qian reviewed and verified the original results and takes responsibility for this submission. #ref("https://github.com/qcheng-cbot/oeis-lean-proofs")[Source code and verification instructions].]]

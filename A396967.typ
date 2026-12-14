@@ -71,7 +71,9 @@ $ b(p-1)p^(u-v) = a^2 p^v+2a b. $
 It follows that $p divides 2a b$. As $1<=a,b<p$, this forces $p=2$ and $a=b=1$. The equation becomes $2^(u-v)=2^v+2$. For $v>=2$ the right side exceeds 2 and is congruent to 2 modulo 4, so it cannot be a power of 2. Both cases give contradictions, proving Theorem 1. $square$
 
 = 4. Formalization
-In #ref("https://github.com/qcheng-cbot/oeis-lean-proofs#a396967")[#raw("A396967.lean")], the theorem #raw("A396967.at_most_two") establishes the bound using inclusion of prime supports. The theorem #raw("A396967.of_radicals") states the result for non-prime-powers directly in terms of radicals. Run #box(raw("lake build A396967")) to check both. The converse fails for $k=10$, since $16 mod 10=6$ introduces the prime 3.
+In #ref("https://github.com/qcheng-cbot/oeis-lean-proofs/blob/fb121058f33bd76b71b2147fe2bcd7345f31661c/A396967.lean")[#raw("A396967.lean")], the theorem #raw("A396967.at_most_two") establishes the bound using inclusion of prime supports. The theorem #raw("A396967.of_radicals") states the result for non-prime-powers directly in terms of radicals. Run #box(raw("lake build A396967")) to check both. The converse fails for $k=10$, since $16 mod 10=6$ introduces the prime 3.
 
 = Reference
 [1] M. De Vlieger. #ref(source)[Sequence A396967], _The On-Line Encyclopedia of Integer Sequences_, OEIS Foundation Inc. (2026). See the question in #ref(version)[revision 4].
+
+#block(above:7pt)[#small[*Contributions.* OpenAI Codex developed the mathematical arguments, wrote the manuscript, and generated the Lean proofs and computational checks. Cheng Qian reviewed and verified the original results and takes responsibility for this submission. #ref("https://github.com/qcheng-cbot/oeis-lean-proofs")[Source code and verification instructions].]]
