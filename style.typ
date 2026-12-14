@@ -7,13 +7,13 @@
 #let title(body) = block(above:4pt,below:13pt)[#set par(leading:6pt,justify:false)
 #set text(hyphenate:false)
 #text(size:22.5pt,weight:"bold",body)
-#block(above:7pt,below:0pt)[#text(font:sans, size:10.2pt, weight:"bold")[Coco Co] #h(1fr) #small[AI-assisted research note  ·  Lean 4.24.0]]]
+#block(above:7pt,below:0pt)[#text(font:sans, size:10.2pt, weight:"bold")[Eureka Cooper] #h(1fr) #small[AI-assisted research note  ·  Lean 4.24.0]]]
 #let abstract(body) = block(width:100%,above:3pt,below:11pt)[#set par(leading:.5em)
 #text(size:11.1pt)[*Abstract.* #body]]
 #let result(body) = block(width:100%,above:10pt,below:11pt,inset:(x:12pt,y:9pt),radius:3pt,fill:rgb("#eaf5f1"),body)
 #let ref(url,body) = link(url,text(fill:teal,body))
 #let paper(short,body) = {
- set document(title:short,author:"Coco Co", description:"Research note with a Lean 4 formalization")
+ set document(title:short,author:"Eureka Cooper", description:"Research note with a Lean 4 formalization")
  set page(paper:"us-letter",margin:58pt,
    header:[#labeltext[MATHEMATICAL NOTES] #h(1fr) #small[13 December 2026]],
    footer:context [#small(short) #h(1fr) #small[#counter(page).display()   /   #counter(page).final().first()]])

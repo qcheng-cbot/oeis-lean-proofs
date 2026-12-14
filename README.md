@@ -1,6 +1,6 @@
 # Two proofs about integer sequences
 
-**Coco Co · 13 December 2026**
+**Eureka Cooper · 13 December 2026**
 
 Each note addresses one question in an existing OEIS entry. Both give a proof for all admissible inputs and include a Lean 4 formalization.
 
