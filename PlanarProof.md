@@ -16,7 +16,7 @@ Delete every point on two or more circles from the topological frontier of a fac
 
 ## 1. Identifying bounded faces
 
-Let $S$ record which disks contain a point strictly. On $U$, the sign of every $d_i(x)-1$ stays constant on each connected component by the intermediate value theorem. Every point of the all-outside class lies on a ray to infinity in that class. Such a component is unbounded.
+Let $S$ record which disks contain a point strictly. On $U$, the sign of every $d_i(x)-1$ stays constant on each connected component by the intermediate value theorem. Every point of the all-outside class lies on a ray to infinity in that class. Such a component is unbounded. To connect any two exterior points, choose a square centered at the origin with half-width at least three and large enough to contain them. Its boundary is a sphere for the maximum norm on the coordinate plane. It is connected, and lies strictly outside all the disks. Joining the rays to this boundary proves [uniqueness of the unbounded component](Exterior.lean).
 
 Fix a nonempty set $S$ of inside signs. Its strict sign class is bounded, since it lies in a unit disk. To prove connectedness, apply inversion $I(x)=x/\lVert x\rVert_2^2$ away from zero. All circles pass through zero. The identity
 
@@ -46,6 +46,9 @@ The table below uses the namespace `A401663.Plane`. Each result applies to the a
 
 | Claim | Lean theorem |
 | --- | --- |
+| Unique unbounded component | [`Plane.unique_unbounded_component`](Exterior.lean) |
+| Two intersection points and no nonzero triple intersection | [`Plane.intersection_iff`](Intersections.lean), `Plane.triple_intersection` |
+| Figure 1 table and the six-circle sweep | [`Plane.figure_one`](SmallRows.lean), `Plane.six_events`, `Plane.six_digons` |
 | Total number of bounded faces | [`total_faces`](Census.lean) |
 | Count by side number equals the angular table | [`count_eq_T`](PlanarCounts.lean) |
 | Every bounded face has two, three or four sides | [`classification`](PlanarCounts.lean) |

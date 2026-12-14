@@ -1,3 +1,6 @@
+import Exterior
+import Intersections
+import SmallRows
 import A390875
 import A396967
 import A381700
@@ -117,3 +120,25 @@ open A401663
 #check Plane.total_faces
 #check Plane.touches_origin
 #check Plane.border_triangle
+
+/-! The exterior, pairwise intersections and numerical examples for A401663. -/
+#print axioms A401663.Plane.exterior_connected
+#print axioms A401663.Plane.exterior_component_eq
+#print axioms A401663.Plane.unbounded_component_iff
+#print axioms A401663.Plane.unique_unbounded_component
+#print axioms A401663.Plane.center_det_ne
+#print axioms A401663.Plane.center_injective
+#print axioms A401663.Plane.center_sum_ne
+#print axioms A401663.Plane.center_sum_on
+#print axioms A401663.Plane.intersection_eq_sum
+#print axioms A401663.Plane.intersection_iff
+#print axioms A401663.Plane.unique_nonzero_intersection
+#print axioms A401663.Plane.triple_intersection
+#print axioms A401663.Plane.six_events
+#print axioms A401663.Plane.six_digons
+#print axioms A401663.Plane.figure_one
+#check A401663.Plane.unique_unbounded_component
+#check A401663.Plane.intersection_iff
+#check A401663.Plane.triple_intersection
+#check A401663.Plane.figure_one
+#check A401663.Plane.six_events

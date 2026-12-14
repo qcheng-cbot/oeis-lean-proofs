@@ -17,4 +17,5 @@ name = "A396967"
 name = "AdditionalProofs"
 roots = ["A381700", "A401663", "Angles", "SideCount", "Polar", "Cells", "Faces",
   "Plane", "BlockDef", "Blocks", "Flip", "Neighbors", "Census", "ArcDef",
-  "CutGeometry", "Crossing", "Pieces", "Edge", "Origin", "PlanarCounts", "Borders", "ExtraChecks"]
+  "CutGeometry", "Crossing", "Pieces", "Edge", "Origin", "PlanarCounts", "Borders", "ExtraChecks",
+  "Exterior", "Intersections", "SmallRows"]

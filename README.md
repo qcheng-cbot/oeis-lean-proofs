@@ -36,6 +36,8 @@ Scott R. Shannon described patterns in [revision 24](https://oeis.org/history/vi
 
 [Polar](Polar.lean) treats disk membership and lifted angle coordinates. [Cells](Cells.lean) treats the connected angular cells and their boundary intervals. [Faces](Faces.lean) links the incidence tests to a finite table. [SideCount](SideCount.lean) proves counting identities. [Angles](Angles.lean) identifies maximal blocks and transitions for integer directions. [A401663](A401663.lean) proves the arithmetic results for the rotation, including the long-run theorem. Section 5 of the PDF describes the first formalization. The new proof uses inversion to pass directly from actual bounded components to the angular count. [Plane](Plane.lean) defines faces and proves the sign classification. [Edge](Edge.lean) proves that each side is a full edge between intersection vertices. [PlanarCounts](PlanarCounts.lean) proves the formulas, step sizes and counterexample for these planar faces. [Borders](Borders.lean) handles the faces next to the exterior.
 
+[Exterior](Exterior.lean) proves that the exterior is the unique unbounded component. [Intersections](Intersections.lean) proves that two distinct circles meet at the origin and the sum of their centers, and rules out a third circle at the latter point. [SmallRows](SmallRows.lean) verifies all six rows of the table in Figure 1 and the six events in Section 3.2.
+
 ## Reproduce the verification
 
 Install [elan](https://github.com/leanprover/elan). Run the following from the project root. The first run needs network access for Lean and the pinned mathlib dependencies.
@@ -47,6 +49,8 @@ lake env lean Audit.lean
 ```
 
 The toolchain and mathlib are both at v4.24.0. [Audit.lean](Audit.lean) prints the axiom dependencies of the principal results. The only expected axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the four projects uses `sorry`, added axioms or `native_decide`.
+
+For a second pass with the same Lean kernel, run `lake env lean -j1 --run verification/Replay.lean` after building. This checks the compiled declarations of A390875, A396967 and A401663 in a new environment initialized with the external dependencies only. Append `--all` to include A381700. The [script](verification/Replay.lean) excludes a single compiler-generated execution helper and checks that no logical declaration depends on it. It still trusts Lean and the imported libraries.
 
 For an independent finite check, run `python3 check_two.py` with Python 3.8 or later. The script uses the standard library. It checks the routing tables, all 24 choices of rule and initial vertex for moduli 2 through 512, and a cycle for 107821. It also reconstructs all 19 listed terms of A396967 through 70643 by closing residues under multiplication by allowed primes. These finite checks are separate from the Lean proofs.
 
