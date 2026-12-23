@@ -1,0 +1,9 @@
+/lean/Suffix/
+/lean/AllSuffixes.lean
+/lean/SharpCheck.c
+/lean/*.so
+/lean/*.o
+__pycache__/
+/classify
+/independent
+/independent.txt

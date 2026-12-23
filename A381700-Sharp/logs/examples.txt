@@ -1,0 +1,13 @@
+Smaller multipliers by least missing digit: {'0': 701, '1': 547, '3': 370, '4': 242, '5': 193, '6': 110, '7': 71, '8': 50, '9': 32}
+b(16) = 26, product = 416
+b(42941736805) = 270, product = 11594268937350
+b(10782864953) = 1112, product = 11990545827736
+b(1749023865) = 1454, product = 2543080699710
+b(41639587) = 333, product = 13865982471
+b(4163958700041639587) = 2332, product = 9710351688497103516884
+b(41639587000416395870) = 333, product = 13865982471138659824710
+Block and trailing-zero tests passed.
+Pattern tests passed, including every one-digit substitution.
+Column and unpadded carry tests passed.
+bound length 44 totals (65675318759, 59087384343, 5931614735, 20402541, 6567531875)
+classify length 44 totals (65714211659, 59122367254, 5935135111, 20423240, 6571421165)

@@ -1,0 +1,12 @@
+✔ [935/936] Built A381700 (15s)
+Build completed successfully (936 jobs).
+lean -o SharpCheck.olean -c SharpCheck.c SharpCheck.lean
+leanc -O3 -march=native -DLEAN_EXPORTING -fPIC -c SharpCheck.c -o SharpCheck.o
+leanc -shared -o libSharpCheck.so SharpCheck.o
+'A381700.Sharp.example_1454' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A381700.Sharp.example_2332' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A381700.Sharp.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A381700.Sharp.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A381700.Sharp.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A381700.Sharp.optimal_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A381700.Sharp.classify_of' depends on axioms: [propext, Classical.choice, Quot.sound]

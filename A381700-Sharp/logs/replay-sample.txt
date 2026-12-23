@@ -1,0 +1,16 @@
+Lean 4.24.0. Auditing 11 local modules
+Direct external dependencies #[Init, Mathlib.Data.Nat.Digits.Lemmas, Mathlib.Tactic.Linarith, Mathlib.Tactic.Positivity, Mathlib.Tactic.Ring]
+A381700   47 declarations
+SharpCheck   38 declarations
+SharpExamples   8 declarations
+SharpFamily   21 declarations
+SharpPattern   23 declarations
+SharpBits   33 declarations
+SharpRow   32 declarations
+SharpSemantics   22 declarations
+SharpSearch   41 declarations
+SharpResult   5 declarations
+Imported local modules 2. Replayed modules 9
+Suffix modules 1. Excluded compiler companions 6
+Axioms reached #[propext, Quot.sound, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler]
+PASS. 273 logical declarations, 223 theorems

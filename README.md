@@ -1,8 +1,8 @@
 # Proofs about integer sequences
 
-**Cheng Qian · 13–14 December 2026**
+**Cheng Qian · December 2026**
 
-Four research notes address questions in existing OEIS entries. Lean 4 proofs now cover the main theorems in all four notes. A [formal supplement](PlanarProof.md) completes the geometric reduction for A401663. The current PDFs give the updated byline and contribution statements. The mathematical results and original publication dates are unchanged.
+Four research notes address questions in existing OEIS entries. Lean 4 proofs now cover the main theorems in all four notes. A [formal supplement](PlanarProof.md) completes the geometric reduction for A401663. A [separate supplement for A381700](A381700-Sharp/) establishes the exact maximum of A381946. The four original papers and proofs are unchanged.
 
 ## A390875
 
@@ -24,9 +24,17 @@ The main declarations are `A396967.at_most_two` and `A396967.of_radicals`. The l
 
 **[A uniform bound for digit-covering multipliers](A381700.pdf)** · [Lean proof](A381700.lean) · [Typst source](A381700.typ) · [OEIS entry](https://oeis.org/A381700)
 
-Charles R Greathouse IV asked in [revision 40](https://oeis.org/history/view?seq=A381700&v=40) whether the least admissible multiplier [A381946](https://oeis.org/A381946) is bounded. For every positive integer $n$ there is a multiplier $k$ between 1 and 10,234,567,890 with a digit greater than one for which $kn$ contains all ten digits. The proof prescribes the leading digits of the product. A second theorem allows a prescribed leading block in any base and a congruence condition on the multiplier.
+Charles R Greathouse IV asked in [revision 40](https://oeis.org/history?seq=A381700&start=10) whether the least admissible multiplier [A381946](https://oeis.org/A381946) is bounded. For every positive integer $n$ there is a multiplier $k$ between 1 and 10,234,567,890 with a digit greater than one for which $kn$ contains all ten digits. The proof prescribes the leading digits of the product. A second theorem allows a prescribed leading block in any base and a congruence condition on the multiplier.
 
-`A381700.bounded` proves the bound for the minimum. `example_270` and `example_1112` verify two exact values by kernel reduction. In particular, the example at 42,941,736,805 in [revision 47](https://oeis.org/history/view?seq=A381700&v=47) has least multiplier 270 under the published definition. The optimal universal bound remains undetermined.
+`A381700.bounded` proves the bound for the minimum. `example_270` and `example_1112` verify two exact values by kernel reduction. In particular, the example at 42,941,736,805 in [revision 47](https://github.com/oeis/oeisdata/blob/87449b184980b1d97b3afe6b232e8181181097a3/seq/A381/A381700.seq#L8) has least multiplier 270 under the published definition. The original note leaves the best constant open.
+
+### The sharp bound · 23 December 2026
+
+**[The sharp bound for digit-covering multipliers](A381700-Sharp/paper/A381700-Sharp.pdf)** · [Lean statements](A381700-Sharp/lean/A381700Sharp.lean) · [Reproduction instructions](A381700-Sharp/README.md) · [中文讲解](A381700-Sharp/paper/guide-zh.pdf)
+
+The exact maximum of [A381946](https://oeis.org/A381946) is **2332**. The smallest maximizer is 4,163,958,700,041,639,587. All maximizers are obtained by repeating the block `00041639587` at least twice and omitting the initial zeros of the entire number. Here the product must contain the input digits. The earlier all-ten-digits construction has a stronger coverage requirement.
+
+This supplement is a separate Lean project. The example, the family of maximizers and the reduction to a finite search are kernel checked. Its 900 finite computations use `native_decide`, so the universal bound and completeness of the classification also rely on Lean's compiler. C++ implementations separately check the search.
 
 ## A401663
 
@@ -40,6 +48,8 @@ Scott R. Shannon described patterns in [revision 24](https://oeis.org/history/vi
 
 ## Reproduce the verification
 
+Use [these commands](A381700-Sharp/README.md) for the sharp bound. The root commands below cover the original four notes.
+
 Install [elan](https://github.com/leanprover/elan). Run the following from the project root. The first run needs network access for Lean and the pinned mathlib dependencies.
 
 ```sh
@@ -48,7 +58,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-The toolchain and mathlib are both at v4.24.0. [Audit.lean](Audit.lean) prints the axiom dependencies of the principal results. The only expected axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the four projects uses `sorry`, added axioms or `native_decide`.
+The toolchain and mathlib are both at v4.24.0. [Audit.lean](Audit.lean) prints the axiom dependencies of the principal results. The only expected axioms are `propext`, `Classical.choice` and `Quot.sound`. None of the four original projects uses `sorry`, added axioms or `native_decide`.
 
 For a second pass with the same Lean kernel, run `lake env lean -j1 --run verification/Replay.lean` after building. This checks the compiled declarations of A390875, A396967 and A401663 in a new environment initialized with the external dependencies only. Append `--all` to include A381700. The [script](verification/Replay.lean) excludes a single compiler-generated execution helper and checks that no logical declaration depends on it. It still trusts Lean and the imported libraries.
 
@@ -60,4 +70,4 @@ To rebuild the PDFs, install [Typst](https://typst.app/) and the Libertinus Seri
 
 ## Scope and disclosure
 
-OpenAI Codex developed the mathematical arguments, Lean proofs and computational checks and drafted the notes. Codex also generated the formal supplement and additional checks. Cheng Qian reviewed and verified the original results and takes responsibility for the submissions. The notes identify the original proposers. Lean checks the mathematical statements encoded in the source files. Matching these statements to the OEIS definitions and assessing priority remain matters for human review. No claim of priority or OEIS endorsement is made.
+OpenAI Codex developed the mathematical arguments, Lean proofs and computational checks and drafted the notes. Codex also generated the formal supplement and additional checks. Cheng Qian reviewed and verified the original four results and takes responsibility for those submissions. Codex also developed and checked the later sharp-bound supplement. The earlier personal verification applies to the original results only. The notes identify the original proposers. Lean checks the mathematical statements encoded in the source files. Matching these statements to the OEIS definitions and assessing priority remain matters for human review. No claim of priority or OEIS endorsement is made.

@@ -1,0 +1,45 @@
+@[reducible] def A381700.Good : ℕ → Prop :=
+fun k => ∃ d ∈ Nat.digits 10 k, 1 < d
+@[reducible] def A381700.Eligible : ℕ → ℕ → Prop :=
+fun n k => 0 < k ∧ A381700.Good k ∧ Nat.digits 10 n ⊆ Nat.digits 10 (k * n)
+def A381700.Least : ℕ → ℕ → Prop :=
+fun n k => A381700.Eligible n k ∧ ∀ (j : ℕ), A381700.Eligible n j → k ≤ j
+def A381700.Sharp.copies : ℕ → ℕ :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → ℕ) x with
+      | 0 => fun x => 41639587
+      | t.succ => fun x => 41639587 + 10 ^ 11 * x.1)
+      f
+A381700.Sharp.example_16 : A381700.Least 16 26
+A381700.example_270 : A381700.Least 42941736805 270
+A381700.Sharp.works_5609 : A381700.Eligible 42941736805 5609
+A381700.Sharp.no_padding : ¬A381700.Eligible 102 6
+A381700.Sharp.example_2332 : A381700.Least 4163958700041639587 2332
+A381700.Sharp.upper {n : ℕ} (hn : 0 < n) : ∃ k, A381700.Least n k ∧ k ≤ 2332
+A381700.Sharp.optimal (B : ℕ) : (∀ (n : ℕ), 0 < n → ∃ k, A381700.Least n k ∧ k ≤ B) ↔ 2332 ≤ B
+A381700.Sharp.maximum : IsGreatest {k | ∃ n, 0 < n ∧ A381700.Least n k} 2332
+A381700.Sharp.equality_cases {n : ℕ} (hn : 0 < n) : A381700.Least n 2332 ↔ ∃ t, n = A381700.Sharp.copies (t + 1)
+A381700.Sharp.first_equality : IsLeast {n | 0 < n ∧ A381700.Least n 2332} 4163958700041639587
+'A381700.example_270' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A381700.Sharp.example_2332' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A381700.Sharp.optimal' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'A381700.Sharp.maximum' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'A381700.Sharp.equality_cases' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'A381700.Sharp.first_equality' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

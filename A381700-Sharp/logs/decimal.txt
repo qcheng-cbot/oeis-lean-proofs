@@ -1,0 +1,4 @@
+Exact examples, zero carries and terminal zeros passed.
+2434 single-digit changes of extremal inputs passed.
+Shortening tests passed for all 2332 multipliers.
+Matched 3500 products of A381700 and 79 multipliers of A381946.

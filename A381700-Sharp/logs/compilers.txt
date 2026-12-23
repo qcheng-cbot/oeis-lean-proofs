@@ -1,0 +1,35 @@
+C++17, GCC 15.2.0, Linux x86-64
+Full proof runs
+g++ -std=c++17 -O3 -march=native -mprefer-vector-width=512 -fopenmp -Wall -Wextra cpp/bound.cpp -o bound
+OMP_NUM_THREADS=6 ./bound
+g++ -std=c++17 -O3 -march=native -mprefer-vector-width=512 -fopenmp -Wall -Wextra cpp/classify.cpp -o classify
+OMP_NUM_THREADS=5 ./classify
+Both programs printed ALL PASS after 900 groups. See cpp/bound.txt and cpp/classify.txt.
+
+Additional test on group 587 with Clang 21.1.8
+For each program, compilation with -std=c++17 -O3 -march=native -fsanitize=undefined -fno-sanitize-recover=all.
+The command line arguments were 587 588. Counts were compared to the GCC build.
+PARTIAL PASS
+Counts match. bound suffix 587
+PARTIAL PASS
+Counts match. classify suffix 587
+
+Review on 23 December 2026
+Clang 21.1.8, Linux x86-64
+clang++ -std=c++17 -O3 -march=native -mprefer-vector-width=512 -pthread -Wall -Wextra -Wpedantic -Rpass=loop-vectorize cpp/independent.cpp -o independent
+./independent
+ALL PASS. See cpp/independent.txt.
+
+Lean 4.24.0
+Full run compiled SharpCheck.c at -O3 -march=native.
+A second shared library, named libSharpCheck.so in a separate directory, was built at -O2 without -march=native. The object files for the four proof modules below were identical to their first build.
+Suffix/S001.olean  MATCH
+Suffix/S587.olean  MATCH
+Suffix/S805.olean  MATCH
+Suffix/S999.olean  MATCH
+
+Full rerun of both main checks from the unpacked sources, GCC 15.2.0
+OMP_NUM_THREADS=9 CXXFLAGS="-O3 -std=c++17 -march=native -fopenmp -D_GLIBCXX_ASSERTIONS -Wall -Wextra -Wpedantic" bash cpp/verify.sh
+bound reproduced.
+classify reproduced.
+Both jobs processed all 900 groups. The complete per-level outputs were identical to the archived logs.

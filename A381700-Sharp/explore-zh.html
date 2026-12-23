@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>2332 从哪里来？ · A381700 数字覆盖实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e3c;--green:#006558;--rule:#ccd8d6;--red:#922e17;--pale:#e2f3ed;--muted:#465c6a}
+body{margin:0;background:#f8faf8;color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:840px;margin:auto;padding:36px 26px}
+header{border-top:4px solid var(--green);padding-top:14px}
+.kicker{font:700 .85rem/1.4 system-ui;color:var(--green);letter-spacing:.09em}
+h1{font-size:clamp(1.65rem,4.5vw,2.4rem);letter-spacing:-.025em;margin:.3em 0}
+h2{font-size:1.16rem;margin:0 0 .8rem}
+p{margin:.5em 0 .9em}
+.note,small{color:var(--muted);font-size:.92rem}
+section{padding:22px 0;border-top:1px solid var(--rule)}
+input,button{font:inherit;min-height:42px;padding:7px 12px;border:1px solid #95aca9;border-radius:6px}
+input{width:100%;min-width:0;font-family:ui-monospace,monospace;background:white;color:inherit}
+button{cursor:pointer;color:var(--ink);background:white;font-size:.9rem}
+button:hover{background:var(--pale)}
+:focus-visible{outline:3px solid #c67816;outline-offset:2px}
+.primary{background:var(--green);color:white;border-color:var(--green);font-weight:700;white-space:nowrap}
+.primary:hover{background:#08483f}
+form,.wrap{display:flex;gap:8px;align-items:center}
+form{margin:7px 0 12px}
+.wrap{flex-wrap:wrap}
+.result{margin-top:20px;padding:16px 18px;background:var(--pale);border-left:4px solid var(--green)}
+.big{font-size:1.3rem;color:var(--green);font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.mono,output{font-family:ui-monospace,"Noto Sans Mono",monospace;overflow-wrap:anywhere}
+.label{color:var(--muted);font-size:.87rem;margin:9px 0 2px}
+#prod{font-size:clamp(1.05rem,3.9vw,1.52rem);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:6px 0}
+.cell{text-align:center;border:1px solid var(--rule);border-radius:6px;background:#f4f4f3;padding:5px 0;font-size:1.08rem;font-weight:650}
+.cell b{display:block;font-size:.72rem;line-height:1.4;font-weight:500}
+.yes{background:var(--pale);border-color:#b6d4c8;color:var(--green)}
+.no{background:#fbeade;color:var(--red);border-color:#e7b898}
+.good{color:var(--green)}.warn{color:var(--red)}
+#k{width:130px}
+#meter{display:flex;height:20px;overflow:hidden;border-radius:4px;gap:1px}
+#meter span{display:block;height:100%}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+#why{font-weight:650;margin-top:12px}
+a{color:var(--green)}
+footer{font-size:.84rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:550px){main{padding:18px 14px}.grid{gap:3px}.cell b{font-size:.64rem}input,button{padding:6px 9px}form{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">OEIS · A381700 / A381946</div>
+<h1>为什么最坏情况需要 2332？</h1>
+<p>给一个正整数 <i>n</i>，找最小的正整数 <i>k</i>，让乘积里出现原数用过的每一种数字。数字出现几次都行，顺序也不限。乘数本身至少有一位是 2 至 9。</p>
+</header>
+<section>
+<label for="n"><strong>选一个原数，或输入你自己的数</strong></label>
+<form id="form"><input id="n" type="text" inputmode="numeric" spellcheck="false" maxlength="1400" value="4163958700041639587" required><button class="primary">找最小乘数</button></form>
+<div id="examples" class="wrap">
+<button data-n="16">从 16 入门</button>
+<button data-n="42941736805">原稿的 270</button>
+<button data-n="1749023865">旧例 1454</button>
+<button data-n="4163958700041639587">最难的 2332</button>
+<button data-n="416395870004163958700041639587">重复三次</button>
+<button data-n="41639587000416395870">末尾加 0</button>
+</div>
+<div id="error" role="alert" class="warn"></div>
+<div class="result" aria-live="polite">
+<div id="best" class="big"></div>
+<div id="equation" class="mono"></div>
+<div id="counts" class="note"></div>
+</div>
+</section>
+<section>
+<h2>换个乘数，看看会漏掉什么</h2>
+<div class="wrap">
+<label for="k">乘数 <i>k</i></label>
+<input id="k" type="number" min="1" max="10000000000" step="1" value="2332">
+<button id="before">比最小值小 1</button><button id="restore">恢复最小值</button>
+<button id="zero">试试 333</button>
+</div>
+<div class="label">乘积 <i>n</i> × <i>k</i></div>
+<div id="prod" class="mono"></div>
+<div class="grid" id="digits"></div>
+<small>“不需”表示原数中没有这个数字，乘积里有没有都不影响判定。</small>
+<div id="why" aria-live="polite"></div>
+</section>
+<section>
+<details open><summary>所有更小的乘数为什么都失败了？</summary>
+<p id="missing" class="note"></p>
+<table><thead><tr><th>首个失败原因</th><th>乘数个数</th><th>举一个例子</th></tr></thead><tbody id="rows"></tbody></table>
+</details>
+</section>
+<section>
+<h2>这和证明“所有数都适用”有什么关系？</h2>
+<p>只要有一个原数必须乘 2332，我们就知道 2331 太小了。要排除还有更难的数，则需要另一半证明。</p>
+<p>从个位开始做竖式乘法。已经写下的乘积末位不会被左边新添的数字改写。如果某个合格乘数已经凑齐 0 到 9，就可以跳过这个尾数的所有延伸。</p>
+<p>还有一种可以跳过的情况。若同一条路径上，两次看见的原数数字种类相同，各个乘数的进位也完全相同，删去中间那一段后，剩下的高位计算就完全一样。短数可用的乘数，对长数也能用。于是最短反例无法藏在这种延伸里。完整证明见英文补充论文。</p>
+</section>
+<footer>全部运算使用浏览器本地的大整数。可输入最多 1,000 位。这里逐个检验具体例子，全范围证明由单独的程序完成。<br>Cheng Qian · 数学推导、程序和说明由 OpenAI Codex 生成。</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const limit=2332;
+let value=0n,minimum=0,need=[];
+function required(n){return [...new Set(String(n))].sort()}
+function assess(n,req,k){
+  if(!/[2-9]/.test(String(k)))return -1;
+  const product=String(BigInt(k)*n);
+  const lost=req.find(x=>!product.includes(x));
+  return lost===undefined?10:Number(lost);
+}
+function solve(n){
+  const req=required(n), groups=new Map();
+  for(let k=1;k<=limit;k++){
+    const reason=assess(n,req,k);
+    if(reason===10)return {k,req,groups};
+    if(!groups.has(reason))groups.set(reason, {count:0,example:k});
+    groups.get(reason).count++;
+  }
+  throw new Error("未找到合格乘数，请记录这个输入并复核。");
+}
+function showK(){
+  let k=$("k").valueAsNumber,prod=$("prod"),why=$("why"),digits=$("digits");
+  digits.replaceChildren();
+  if(!Number.isSafeInteger(k)||k<1||k>1e10){prod.textContent="";why.className="warn";why.textContent="请输入 1 至 100 亿之间的整数。";return}
+  let s=String(value*BigInt(k)); prod.textContent=s;
+  for(let c of "0123456789"){
+    const must=need.includes(c),has=s.includes(c),cell=document.createElement("div");
+    cell.className="cell "+(must?(has?"yes":"no"):"");
+    cell.textContent=c;
+    const status=document.createElement("b");status.textContent=must?(has?"有":"缺"):"不需";
+    cell.append(status);digits.append(cell);
+  }
+  const lost=need.filter(c=>!s.includes(c)), bad=assess(value,need,k);
+  why.className=bad===10?"good":"warn";
+  why.textContent=bad===-1?"乘数只有 0 和 1，不符合要求。":lost.length?"乘积缺少 "+lost.join("、")+"。":k===minimum?"这个乘数合格，而且是最小的。":"这个乘数合格，但还有更小的。";
+}
+function run(){
+  const raw=$("n").value.trim().replace(/[ ,，]/g,"");
+  if(!/^[0-9]{1,1000}$/.test(raw)||BigInt(raw)===0n){$("error").textContent="请输入最多 1,000 位的正整数，下方仍显示上次有效结果。";return}
+  $("error").textContent="";
+  value=BigInt(raw);$("n").value=String(value);
+  const {k,req,groups}=solve(value);minimum=k;need=req;
+  $("best").textContent="最小乘数是 "+k;
+  $("equation").textContent=value+" × "+k+" = "+(value*BigInt(k));
+  const skip=groups.get(-1)?.count||0;
+  $("counts").textContent="更小的 "+(k-1)+" 个乘数中，"+skip+" 个只含 0 和 1，另外 "+(k-1-skip)+" 个都漏了数字。";
+  $("k").value=k;
+  $("missing").textContent="如果同时缺好几个数字，只按最小的那个归类。点击例子可以查看它的乘积。";
+  $("rows").replaceChildren();
+  for(let [id,g] of [...groups].sort((a,b)=>a[0]-b[0])){
+    const r=document.createElement("tr");
+    for(let s of [id===-1?"乘数只有 0 和 1":"缺少 "+id,g.count]){
+      const c=document.createElement("td"); c.textContent=s;r.append(c)
+    }
+    const c=document.createElement("td"),b=document.createElement("button");
+    b.textContent=g.example; b.onclick=()=>{$("k").value=g.example;showK();$("k").focus()};
+    c.append(b);r.append(c);$("rows").append(r)
+  }
+  showK();
+}
+$("form").onsubmit=e=>{e.preventDefault();run()};
+$("examples").onclick=e=>{if(e.target.dataset.n){$("n").value=e.target.dataset.n;run()}};
+$("k").oninput=showK;
+$("before").onclick=()=>{$("k").value=minimum-1;showK()};
+$("restore").onclick=()=>{$("k").value=minimum;showK()};
+$("zero").onclick=()=>{$("k").value=333;showK()};
+run();
+</script>
+</body>
+</html>
